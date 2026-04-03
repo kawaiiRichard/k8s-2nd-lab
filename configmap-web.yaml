@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  index.html: |
+    <html><body><h1>Обновление1</h1><p>Обновление1</p></body></html>

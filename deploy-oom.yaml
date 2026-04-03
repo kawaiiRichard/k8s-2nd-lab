@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oom-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oom-app
+  template:
+    metadata:
+      labels:
+        app: oom-app
+    spec:
+      containers:
+      - name: stress
+        image: python:3.11-slim
+        command: ["python", "-c", "import time; data=b'A'*80_000_000; time.sleep(300)"]
+        resources:
+          limits:
+            memory: "120Mi"
+          requests:
+            memory: "30Mi"

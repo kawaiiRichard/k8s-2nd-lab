@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-throttle
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cpu-throttle
+  template:
+    metadata:
+      labels:
+        app: cpu-throttle
+    spec:
+      containers:
+        - name: compute
+          image: alpine:3.18
+          command:
+            [
+              "sh",
+              "-c",
+              "while true; do dd if=/dev/zero bs=1M count=100 | gzip > /dev/null; done",
+            ]
+          resources:
+            requests:
+              cpu: "10m"
+            limits:
+              cpu: "10m"
